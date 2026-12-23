@@ -176,6 +176,21 @@ typedef NS_ENUM(NSInteger, MLAudioRendererBackend) {
     MLAudioRendererBackendBitstream = 3,
 };
 
+// The protocol rounds down to 16-byte boundaries. Bound the UI to a
+// conservative LAN range and reject invalid defaults before negotiation.
+static int MLLANPacketSize(NSUserDefaults *defaults)
+{
+    NSInteger mode = [defaults integerForKey:@"MLLANPacketMode"];
+    if (mode == 1) return 896;
+    if (mode == 2) {
+        id saved = [defaults objectForKey:@"MLLANPacketBytes"];
+        NSInteger bytes = saved ? [defaults integerForKey:@"MLLANPacketBytes"] : 1024;
+        if (bytes >= 512 && bytes <= 1392 && bytes % 16 == 0) return (int)bytes;
+        return 1024;
+    }
+    return 1392;
+}
+
 @interface Connection ()
 #if defined(LI_MIC_CONTROL_START)
 @property (nonatomic, strong) AVAudioEngine* micAudioEngine;
@@ -4749,7 +4764,7 @@ static void ConnectionForgetMainThreadContext(Connection *conn) {
         }
     } else {
         _streamConfig.streamingRemotely = STREAM_CFG_LOCAL;
-        _streamConfig.packetSize = 1392;
+        _streamConfig.packetSize = MLLANPacketSize(NSUserDefaults.standardUserDefaults);
     }
 
     Log(LOG_I, @"[diag] Packet size chosen: %d (remote=%d tunnel=%d)",

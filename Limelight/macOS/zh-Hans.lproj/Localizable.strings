@@ -2260,3 +2260,10 @@
 "No administrator authorization response was received. Please try again." = "没有收到管理员授权响应，请重试。";
 "Administrator authorization did not complete. Confirm that this account has administrator privileges and try again." = "管理员授权未完成。请确认此账户有管理员权限后重试。";
 "The system blocked the administrator authorization request." = "系统拦截了管理员授权请求。";
+
+"LAN Packet Size" = "局域网数据包大小";
+"LAN Packet Size detail" = "下次局域网串流生效。远程和隧道连接沿用原有策略。";
+"LAN Automatic" = "自动（1392 字节）";
+"LAN Small" = "小包（896 字节）";
+"Custom LAN Packet Size" = "自定义局域网包长";
+"Custom LAN Packet Size detail" = "范围 512–1392 字节，每次调整 16 字节。";

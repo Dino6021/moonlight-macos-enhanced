@@ -2206,3 +2206,10 @@
 "No administrator authorization response was received. Please try again." = "No administrator authorization response was received. Please try again.";
 "Administrator authorization did not complete. Confirm that this account has administrator privileges and try again." = "Administrator authorization did not complete. Confirm that this account has administrator privileges and try again.";
 "The system blocked the administrator authorization request." = "The system blocked the administrator authorization request.";
+
+"LAN Packet Size" = "LAN Packet Size";
+"LAN Packet Size detail" = "Applies to the next LAN stream. Remote and tunnel connections keep their own settings.";
+"LAN Automatic" = "Automatic (1392 B)";
+"LAN Small" = "Small (896 B)";
+"Custom LAN Packet Size" = "Custom LAN Packet Size";
+"Custom LAN Packet Size detail" = "512–1392 bytes in steps of 16.";

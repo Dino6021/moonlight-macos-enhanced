@@ -6,6 +6,8 @@ struct AppView: View {
   @EnvironmentObject private var settingsModel: SettingsModel
   @ObservedObject private var languageManager = LanguageManager.shared
   @SwiftUI.State private var showLiveLogViewer = false
+  @AppStorage("MLLANPacketMode") private var lanPacketMode = 0
+  @AppStorage("MLLANPacketBytes") private var lanPacketBytes = 1024
   @AppStorage("theme") private var appearance = 0
   @AppStorage("autoDiscoverNewHosts") private var autoDiscoverNewHosts = true
   @AppStorage(TailscaleDetection.defaultsKey) private var autoDetectTailscale = true
@@ -77,6 +79,33 @@ struct AppView: View {
       }
 
       FormSection(title: "Network Compatibility") {
+        SettingsRow(title: "LAN Packet Size", detail: "LAN Packet Size detail") {
+          Picker("", selection: $lanPacketMode) {
+            Text(verbatim: languageManager.localize("LAN Automatic")).tag(0)
+            Text(verbatim: languageManager.localize("LAN Small")).tag(1)
+            Text(verbatim: languageManager.localize("Custom")).tag(2)
+          }
+          .labelsHidden()
+          .pickerStyle(.menu)
+          .controllerPicker(selection: $lanPacketMode, choices: [
+            (0, languageManager.localize("LAN Automatic")), (1, languageManager.localize("LAN Small")),
+            (2, languageManager.localize("Custom"))
+          ])
+          .frame(width: 160, alignment: .trailing)
+        }
+        if lanPacketMode == 2 {
+          SettingsRow(title: "Custom LAN Packet Size", detail: "Custom LAN Packet Size detail") {
+            Stepper(value: $lanPacketBytes, in: 512...1392, step: 16) {
+              Text(verbatim: "\(lanPacketBytes) B").monospacedDigit()
+            }
+            .fixedSize()
+            .onAppear {
+              if !(512...1392).contains(lanPacketBytes) || lanPacketBytes % 16 != 0 {
+                lanPacketBytes = 1024
+              }
+            }
+          }
+        }
         ToggleCell(title: "Automatically Discover New Hosts", boolBinding: Binding(
           get: { autoDiscoverNewHosts },
           set: { value in
